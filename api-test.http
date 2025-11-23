@@ -1,0 +1,168 @@
+@baseUrl = http://localhost:8000/api
+
+### ============== VENDOR ENDPOINTS ==============
+
+### Get all vendors
+GET {{baseUrl}}/vendors
+
+### Get vendor by ID
+GET {{baseUrl}}/vendors/1
+
+### Create new vendor
+POST {{baseUrl}}/vendors
+Content-Type: application/json
+
+{
+  "vendor_name": "raj",
+  "area": "chennai",
+  "address": "mambbalam West, Block 5"
+}
+
+### Create another vendor
+POST {{baseUrl}}/vendors
+Content-Type: application/json
+
+{
+  "vendor_name": "rahul",
+  "area": "Keral",
+  "address": "Trissur "
+}
+
+### Update vendor
+PUT {{baseUrl}}/vendors/1
+Content-Type: application/json
+
+{
+  "vendor_name": "Raj Kumar",
+  "area": "Chennai",
+  "address": "Padi, Updated Address"
+}
+
+### Delete vendor
+DELETE {{baseUrl}}/vendors/3
+
+
+### ============== BRAND ENDPOINTS ==============
+
+### Get all brands
+GET {{baseUrl}}/brands
+
+### Get brands by vendor ID
+GET {{baseUrl}}/vendors/1/brands
+
+### Get brand by ID
+GET {{baseUrl}}/brands/1
+
+### Create new brand
+POST {{baseUrl}}/brands
+Content-Type: application/json
+
+{
+  "vendor_id": 1,
+  "brand_name": "Kinley"
+}
+
+### Create another brand
+POST {{baseUrl}}/brands
+Content-Type: application/json
+
+{
+  "vendor_id": 2,
+  "brand_name": "Aquafina"
+}
+
+### Update brand
+PUT {{baseUrl}}/brands/1
+Content-Type: application/json
+
+{
+  "vendor_id": 1,
+  "brand_name": "Bisleri Premium"
+}
+
+### Delete brand
+DELETE {{baseUrl}}/brands/4
+
+
+### ============== PRODUCT ENDPOINTS ==============
+
+### Get all products
+GET {{baseUrl}}/products
+
+### Get products by vendor ID
+GET {{baseUrl}}/vendors/1/products
+
+### Get product by ID
+GET {{baseUrl}}/products/1
+
+### Create new product
+POST {{baseUrl}}/products
+Content-Type: application/json
+
+{
+  "vendor_id": 1,
+  "brand_id": 1,
+  "quantity": "20L"
+}
+
+### Create another product
+POST {{baseUrl}}/products
+Content-Type: application/json
+
+{
+  "vendor_id": 2,
+  "brand_id": 3,
+  "quantity": "10L"
+}
+
+### Update product
+PUT {{baseUrl}}/products/1
+Content-Type: application/json
+
+{
+  "vendor_id": 1,
+  "brand_id": 1,
+  "quantity": "30L"
+}
+
+### Delete product
+DELETE {{baseUrl}}/products/2
+
+
+### ============== TESTING SEQUENCE ==============
+
+### 1. Create Vendor
+POST {{baseUrl}}/vendors
+Content-Type: application/json
+
+{
+  "vendor_name": "Test Vendor",
+  "area": "Bangalore",
+  "address": "Koramangala, 5th Block"
+}
+
+### 2. Create Brand for that vendor (use vendor_id from response above)
+POST {{baseUrl}}/brands
+Content-Type: application/json
+
+{
+  "vendor_id": 3,
+  "brand_name": "Test Brand"
+}
+
+### 3. Create Product (use brand_id and vendor_id from responses above)
+POST {{baseUrl}}/products
+Content-Type: application/json
+
+{
+  "vendor_id": 3,
+  "brand_id": 4,
+  "quantity": "15L"
+}
+
+### 4. Verify all data
+GET {{baseUrl}}/vendors
+###
+GET {{baseUrl}}/brands
+###
+GET {{baseUrl}}/products
